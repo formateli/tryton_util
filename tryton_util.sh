@@ -70,7 +70,7 @@ verify_dir(){
 download_tar(){
     if [ ! -d "$2/$1" ]; then
         echo " Downloading $1 FROM $DOWNLOAD_SERVER..."
-        #wget "$DOWNLOAD_SERVER/$TRYTOND_VERSION/$1.$3"
+    echo "Current dir: $PWD"
 	curl -O "$DOWNLOAD_SERVER/$TRYTOND_VERSION/$1.$3"
         mv ./$1.$3 $2
         echo " Uncompressing..."
@@ -96,7 +96,7 @@ case "${option}" in
         a) ACTION=${OPTARG};;
         d) DATABASE=${OPTARG};;
         m) MODULE=${OPTARG};;
-	r) REPOSITORY=${OPTARG};;
+	    r) REPOSITORY=${OPTARG};;
         i) LANGS=${OPTARG};;
         x) ALL=1;;
         l) LOG=1;;
@@ -108,12 +108,12 @@ if [ "$ACTION" == "" ]; then
 fi
 
 BASE_DIR="$PWD/$SYSTEM"
-verify_dir $BASE_DIR
-verify_file $BASE_DIR/config.sh
+verify_dir $SYSTEM
+verify_file $SYSTEM/config.sh
 
 # Get TRYTOND_VERSION, TRYTOND_REVISION, SAO_REVISION,
 # PYTHON, MAIN_PATH, MODULES
-source $BASE_DIR/config.sh
+source $SYSTEM/config.sh
 
 if [ "$REPOSITORY" != "" ]; then
     MAIN_PATH=$REPOSITORY
